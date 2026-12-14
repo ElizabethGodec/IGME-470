@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Mystic Oracle — Physical Computing Journal</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="course-tag"><span class="pin-dot"></span>IGME 470 · Physical Computing &amp; Alt Interfaces</p>
+      <h1 class="site-title"><a href="../index.html">Physical Computing Journal</a></h1>
+      <p class="site-tagline">Notes, research, and assignments from a semester spent wiring up interfaces.</p>
+      <nav class="site-nav">
+        <a href="../index.html">All posts</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="rail rail-top"></div>
+
+  <main class="wrap">
+    <article class="post">
+      <a class="back-link" href="../index.html">← Back to all posts</a>
+
+      <div class="post-header">
+        <p class="post-meta">Two-Way · Dec 2026</p>
+        <h1>The Mystic Oracle</h1>
+      </div>
+
+      <h2>Experience Goal</h2>
+
+      <p>For Two-Way, I wanted to create an interactive fortune-telling experience that combined a physical object with a digital interface. Inspired by my previous project, The Enchanted Chest, I wanted to expand upon the idea of opening a mysterious box to reveal something magical.</p>
+
+      <p>My goal was to create an experience where the physical object and webpage actively communicated with one another. Rather than simply displaying a randomly generated fortune, I wanted users to participate in a reading and receive a fortune based on their responses.</p>
+
+      <h2>How It Works</h2>
+
+      <p>The Mystic Oracle uses an Arduino Uno, two Digital Push Button V2 modules, a phototransistor, a piezo buzzer, and an interactive webpage.</p>
+
+      <p>When the user opens the box, the phototransistor detects the increase in light and sends a message to the webpage. The webpage awakens the Oracle, displays the first question, and sends a command back to the Arduino to play an opening melody.</p>
+
+      <p>The Oracle asks five yes-or-no questions, which the user answers using the two physical buttons inside the box. After each of the first four answers, the webpage advances to the next question and instructs the Arduino to play a short acknowledgment melody.</p>
+
+      <p>After the fifth question, the webpage evaluates the user's responses and selects one of six possible fortunes:</p>
+
+      <ul>
+        <li>The Wanderer — adventure and new opportunities.</li>
+        <li>The Guardian — comfort and stability.</li>
+        <li>The Dreamer — aspirations and discovery.</li>
+        <li>The Phoenix — transformation and new beginnings.</li>
+        <li>The Seer — intuition and inner wisdom.</li>
+        <li>The Crossroads — decisions and uncertainty.</li>
+      </ul>
+
+      <p>A final melody plays as the fortune appears with a golden glow animation. Closing the box resets the experience, allowing the next user to begin a new reading.</p>
+
+      <h2>Building and Testing</h2>
+
+      <p>I reused several components from my previous Physical Computing projects, including the wooden box, Arduino, breadboard, phototransistor, and piezo. I also incorporated two Digital Push Button V2 modules to allow users to respond to the Oracle's questions.</p>
+
+      <p>I began by testing each component individually using the Arduino Serial Monitor. The Yes button connects to D3, the No button connects to D2, the phototransistor connects to A0 with a 10kΩ pull-down resistor, and the piezo connects to D9 and ground.</p>
+
+      <p>Once the individual components worked, I combined them into one Arduino program and established two-way serial communication between the Arduino and the webpage using the Web Serial API.</p>
+
+      <p>I then programmed the webpage to display questions, store responses, determine fortunes, and send commands back to the Arduino. After testing the complete interaction, I added three distinct melodies:</p>
+
+      <ul>
+        <li><strong>The Awakening:</strong> A mysterious opening melody that plays when the box is opened.</li>
+        <li><strong>The Whisper:</strong> A short melody that acknowledges the user's responses.</li>
+        <li><strong>The Revelation:</strong> A longer, more dramatic melody that accompanies the final fortune.</li>
+      </ul>
+
+      <p>Finally, I styled the webpage using midnight purple, gold, celestial symbols, and animated twinkling stars. I also added a golden glow animation to accompany the final fortune and reinforce the magical atmosphere.</p>
+
+      <h2>Issues and Discoveries</h2>
+
+      <p>One challenge was determining appropriate light thresholds for detecting whether the box was open or closed. A small amount of light entered through the gap where the USB cable exited the box, so the phototransistor did not read zero when the box was closed.</p>
+
+      <p>During testing, the closed box produced readings around 10–14, while the fully opened box produced readings around 90–125. I established an opening threshold of 30 and a closing threshold of 20. Using two separate thresholds helped prevent the Oracle from repeatedly switching between its sleeping and active states when the light level fluctuated.</p>
+
+      <p>I also learned how to establish two-way communication between an Arduino and a webpage. Unlike my previous chest project, where the Arduino primarily sent information to the webpage, this project required both devices to send, receive, and process information.</p>
+
+      <p>Another limitation was that the Arduino temporarily pauses sensor and button detection while playing melodies because the sounds use delay functions. I kept the acknowledgment melody short to minimize interruptions. A future version could use non-blocking timing to make the interaction more responsive.</p>
+
+      <h2>Process &amp; Result</h2>
+
+      <h3>Final System Layout</h3>
+
+      <p>This photo shows the arrangement of the Arduino, breadboard, phototransistor, piezo, and two physical buttons inside the wooden box. The components work together to create the physical interface for the Oracle.</p>
+
+      <img src="../media/proj-two-way/mystic-oracle-final.jpeg"
+        alt="The Mystic Oracle system layout inside a wooden box, including the Arduino, breadboard, phototransistor, piezo, and two pushbutton modules"
+        loading="lazy">
+
+      <h3>Experience Demonstration</h3>
+
+      <p>The demonstration shows the complete fortune-telling experience, including opening the box, awakening the Oracle, answering questions using the physical buttons, receiving a personalized fortune, and resetting the experience by closing the box.</p>
+
+      <video controls preload="metadata" aria-label="The Mystic Oracle experience demonstration">
+        <source src="../media/proj-two-way/mystic-oracle-demo.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+        <a href="../media/proj-two-way/mystic-oracle-demo.mp4">Watch the demonstration</a>.
+      </video>
+
+      <p>
+        <a href="../media/proj-two-way/mystic-oracle-demo.mp4">The Mystic Oracle — Experience Demonstration</a>
+      </p>
+
+      <h2>Circuit Diagram</h2>
+
+      <p>The Tinkercad circuit diagram documents the connections between the Arduino Uno, two pushbuttons, phototransistor, resistor, and piezo buzzer.</p>
+
+      <p>As with my Soundie project, standard tactile pushbuttons can be used in Tinkercad to represent the Digital Push Button V2 modules. Each simulated button uses a pull-down resistor to replicate the HIGH-when-pressed behavior of the physical modules.</p>
+
+      <img src="../media/proj-two-way/mystic-oracle-diagram.jpeg"
+        alt="Tinkercad circuit diagram showing an Arduino Uno, two pushbuttons, phototransistor, resistors, and piezo buzzer"
+        loading="lazy">
+
+      <h2>Two-Way Communication</h2>
+
+      <p>The Arduino and webpage communicate through a USB serial connection at a baud rate of 9600. Both devices listen for incoming messages, process information, and respond accordingly.</p>
+
+      <h3>Arduino to Webpage</h3>
+
+      <ul>
+        <li><code>OPEN</code> — Begins a new fortune reading.</li>
+        <li><code>CLOSED</code> — Resets the Oracle to its sleeping state.</li>
+        <li><code>YES</code> — Records a positive response.</li>
+        <li><code>NO</code> — Records a negative response.</li>
+      </ul>
+
+      <h3>Webpage to Arduino</h3>
+
+      <ul>
+        <li><code>AWAKEN</code> — Plays the opening melody.</li>
+        <li><code>ACKNOWLEDGE</code> — Plays the response melody.</li>
+        <li><code>REVEAL</code> — Plays the final fortune melody.</li>
+      </ul>
+
+      <p>This exchange allows both devices to contribute to the experience rather than having one device simply control the other.</p>
+
+      <h2>Final Code</h2>
+
+      <h3>Arduino</h3>
+
+      <p>The Arduino monitors the phototransistor and physical buttons, sends messages to the webpage, and listens for commands from the webpage. Depending on the command received, the piezo plays one of three melodies.</p>
+
+      <pre><code>const int yesButton = 3;
+const int noButton = 2;
+const int lightPin = A0;
+const int buzzerPin = 9;
+
+const int openThreshold = 30;
+const int closedThreshold = 20;
+
+bool boxOpen = false;
+bool lastYesState = LOW;
+bool lastNoState = LOW;
+
+String command = "";
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(yesButton, INPUT);
+  pinMode(noButton, INPUT);
+  pinMode(buzzerPin, OUTPUT);
+}
+
+void loop() {
+  int lightValue = analogRead(lightPin);
+
+  if (!boxOpen &amp;&amp; lightValue &gt;= openThreshold) {
+    boxOpen = true;
+    Serial.println("OPEN");
+  }
+
+  else if (boxOpen &amp;&amp; lightValue &lt;= closedThreshold) {
+    boxOpen = false;
+    Serial.println("CLOSED");
+    noTone(buzzerPin);
+  }
+
+  bool yesState = digitalRead(yesButton);
+  bool noState = digitalRead(noButton);
+
+  if (boxOpen) {
+    if (yesState == HIGH &amp;&amp; lastYesState == LOW) {
+      Serial.println("YES");
+    }
+
+    if (noState == HIGH &amp;&amp; lastNoState == LOW) {
+      Serial.println("NO");
+    }
+  }
+
+  lastYesState = yesState;
+  lastNoState = noState;
+
+  while (Serial.available() &gt; 0) {
+    char incoming = Serial.read();
+
+    if (incoming == '\n') {
+      command.trim();
+      handleCommand(command);
+      command = "";
+    }
+
+    else {
+      command += incoming;
+    }
+  }
+
+  delay(50);
+}
+
+void handleCommand(String message) {
+  if (!boxOpen) {
+    return;
+  }
+
+  if (message == "AWAKEN") {
+    playAwakening();
+  }
+
+  else if (message == "ACKNOWLEDGE") {
+    playWhisper();
+  }
+
+  else if (message == "REVEAL") {
+    playRevelation();
+  }
+}
+
+// Opening melody
+void playAwakening() {
+  tone(buzzerPin, 330, 400);
+  delay(450);
+
+  tone(buzzerPin, 392, 350);
+  delay(400);
+
+  tone(buzzerPin, 466, 450);
+  delay(500);
+
+  tone(buzzerPin, 440, 300);
+  delay(350);
+
+  tone(buzzerPin, 659, 800);
+  delay(850);
+
+  noTone(buzzerPin);
+}
+
+// Response melody
+void playWhisper() {
+  tone(buzzerPin, 587, 120);
+  delay(170);
+
+  tone(buzzerPin, 698, 230);
+  delay(280);
+
+  noTone(buzzerPin);
+}
+
+// Final fortune melody
+void playRevelation() {
+  tone(buzzerPin, 330, 350);
+  delay(400);
+
+  tone(buzzerPin, 392, 350);
+  delay(400);
+
+  tone(buzzerPin, 466, 400);
+  delay(450);
+
+  tone(buzzerPin, 587, 400);
+  delay(450);
+
+  tone(buzzerPin, 523, 300);
+  delay(350);
+
+  tone(buzzerPin, 784, 1000);
+  delay(1050);
+
+  noTone(buzzerPin);
+}</code></pre>
+
+      <h3>Webpage</h3>
+
+      <p>The webpage provides the visual interface for the fortune-telling experience. HTML establishes the page structure, CSS creates the celestial theme and animations, and JavaScript handles serial communication, question progression, response tracking, and fortune selection.</p>
+
+      <p>Rather than selecting a fortune randomly, the JavaScript evaluates specific combinations of answers to determine which fortune is most appropriate for the user.</p>
+
+      <!-- Insert links to the final webpage source files here. -->
+
+      <h2>Results and Reflection</h2>
+
+      <p>The final project successfully combines physical interaction, digital storytelling, sound, and visual feedback into one cohesive experience. I tested the light sensor, physical buttons, two-way serial communication, melodies, fortune selection, animations, and reset functionality successfully.</p>
+
+      <p>I enjoyed expanding upon The Enchanted Chest because it allowed me to reuse familiar hardware while exploring a more complex form of communication. Instead of the physical object simply triggering a digital response, both the Arduino and webpage now depend on one another to complete the experience.</p>
+
+      <p>I am particularly happy with how the celestial visuals and mystical melodies complement the physical interaction. Opening and closing the box gives the experience a natural beginning and ending, while the questions make each reading feel more personal.</p>
+
+      <h2>References</h2>
+
+      <ul>
+        <li>IGME 470 course assignment and in-class Arduino exercises.</li>
+
+        <li>
+          <a href="https://docs.arduino.cc/language-reference/en/functions/communication/serial/"
+            target="_blank" rel="noopener noreferrer">Arduino Serial Reference</a>
+          — communication between the Arduino and webpage.
+        </li>
+
+        <li>
+          <a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/"
+            target="_blank" rel="noopener noreferrer">Arduino tone() Reference</a>
+          — generating melodies with a piezo.
+        </li>
+
+        <li>
+          <a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/"
+            target="_blank" rel="noopener noreferrer">Arduino analogRead() Reference</a>
+          — reading the phototransistor.
+        </li>
+
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API"
+            target="_blank" rel="noopener noreferrer">MDN Web Serial API</a>
+          — establishing two-way serial communication.
+        </li>
+
+        <li>
+          <a href="https://fonts.google.com/"
+            target="_blank" rel="noopener noreferrer">Google Fonts</a>
+          — Cinzel and Cormorant Garamond typography.
+        </li>
+
+        <li>
+          <a href="https://www.tinkercad.com/"
+            target="_blank" rel="noopener noreferrer">Tinkercad</a>
+          — circuit documentation.
+        </li>
+
+      </ul>
+
+      <div class="tag-row">
+        <span class="tag">Arduino</span>
+        <span class="tag">Two-Way</span>
+        <span class="tag">serial communication</span>
+        <span class="tag">interactive storytelling</span>
+        <span class="tag">Web Serial API</span>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    IGME 470 — Physical Computing &amp; Alternative Interfaces · Course Journal
+  </footer>
+
+</body>
+
+</html>
